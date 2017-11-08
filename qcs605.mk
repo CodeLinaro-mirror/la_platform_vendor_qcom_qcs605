@@ -83,7 +83,7 @@ endif #TARGET_ENABLE_QC_AV_ENHANCEMENTS
 PRODUCT_PACKAGES += android.hardware.media.omx@1.0-impl
 
 # Audio configuration file
--include $(TOPDIR)hardware/qcom/audio/configs/qcs605/qcs605.mk
+-include $(TOPDIR)hardware/qcom/audio/configs/sdm670/sdm670.mk
 
 PRODUCT_PACKAGES += fs_config_files
 
