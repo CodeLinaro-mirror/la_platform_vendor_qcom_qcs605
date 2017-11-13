@@ -203,3 +203,8 @@ PRODUCT_PROPERTY_OVERRIDES += rild.libpath=/vendor/lib64/libril-qc-hal-qmi.so
 
 #Enable QTI KEYMASTER and GATEKEEPER HIDLs
 KMGK_USE_QTI_SERVICE := true
+
+# dm-verity definitions
+ifneq ($(BOARD_AVB_ENABLE), true)
+ PRODUCT_SUPPORTS_VERITY := true
+endif
