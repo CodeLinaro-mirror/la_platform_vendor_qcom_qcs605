@@ -18,6 +18,8 @@ TARGET_USES_AOSP_FOR_AUDIO := false
 TARGET_USES_QCOM_BSP := false
 BOARD_HAVE_QCOM_FM := true
 
+DEVICE_PACKAGE_OVERLAYS += device/qcom/qcs605/overlay
+
 #Default vendor image configuration
 ifeq ($(ENABLE_VENDOR_IMAGE),)
 ENABLE_VENDOR_IMAGE := false
