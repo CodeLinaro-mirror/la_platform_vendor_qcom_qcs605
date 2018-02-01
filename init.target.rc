@@ -67,6 +67,7 @@ on post-fs-data
     mkdir /persist/qti_fp 0700 system system
     mkdir /data/misc/seemp 0700 system system
     mkdir /data/misc/qmmf 0700 media media
+    mkdir /data/misc/vam 0700 media media
 
 # For cpusets initialize for Silver Only first and then Silver + Gold
 # Silver Only configuration cannot work with 0-7
@@ -412,3 +413,13 @@ service qmmf-server /vendor/bin/qmmf-server
     class late_start
     user media
     group audio camera
+
+service qmmf-webserver /vendor/bin/qmmf-webserver-zygote
+    class late_start
+    user media
+    group audio camera input inet net_bt net_bt_admin net_bw_acct
+
+service ipc-webserver /vendor/bin/ipc-webserver-zygote
+    class late_start
+    user media
+    group audio camera inet net_bt net_bt_admin net_bw_acct
