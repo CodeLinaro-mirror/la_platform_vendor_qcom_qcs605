@@ -97,6 +97,9 @@ on boot
 #Load WLAN driver
     insmod /vendor/lib/modules/qca_cld3_wlan.ko
 
+# Disable bootanimation per target
+    setprop debug.sf.nobootanimation 1
+
 #start camera server as daemon
 #service qcamerasvr /system/bin/mm-qcamera-daemon
 #    class late_start
