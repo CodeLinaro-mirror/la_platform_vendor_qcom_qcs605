@@ -68,6 +68,18 @@ on post-fs-data
     mkdir /data/misc/seemp 0700 system system
     mkdir /data/misc/qmmf 0700 media media
     mkdir /data/misc/vam 0700 media media
+    chown media media /data/misc/qmmf/ipc_webserver
+    chown media media /data/misc/qmmf/ipc_webserver/360_cam.conf
+    chown media media /data/misc/qmmf/ipc_webserver/audio_config
+    chown media media /data/misc/qmmf/ipc_webserver/ip_cam.conf
+    chown media media /data/misc/qmmf/ipc_webserver/net_config
+    chown media media /data/misc/qmmf/ipc_webserver/res_config
+    mkdir /data/misc/qmmf/ipc_webserver/channel1 0700 media media
+    mkdir /data/misc/qmmf/ipc_webserver/channel2 0700 media media
+    mkdir /data/misc/qmmf/ipc_webserver/channel3 0700 media media
+    mkdir /data/misc/qmmf/ipc_webserver/vam 0700 media media
+    mkdir /data/misc/qmmf/ipc_webserver/image 0700 media media
+    mkdir /data/misc/qmmf/ipc_webserver/video 0700 media media
 
 # For cpusets initialize for Silver Only first and then Silver + Gold
 # Silver Only configuration cannot work with 0-7
