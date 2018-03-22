@@ -80,6 +80,8 @@ on post-fs-data
     mkdir /data/misc/qmmf/ipc_webserver/vam 0700 media media
     mkdir /data/misc/qmmf/ipc_webserver/image 0700 media media
     mkdir /data/misc/qmmf/ipc_webserver/video 0700 media media
+    chmod 0660 /sys/class/leds/red/brightness
+    chmod 0660 /sys/class/leds/green/brightness
 
 # For cpusets initialize for Silver Only first and then Silver + Gold
 # Silver Only configuration cannot work with 0-7
@@ -429,7 +431,7 @@ service qmmf-server /vendor/bin/qmmf-server
 service qmmf-webserver /vendor/bin/qmmf-webserver-zygote
     class late_start
     user media
-    group audio camera input inet net_bt net_bt_admin net_bw_acct
+    group audio camera system input inet net_bt net_bt_admin net_bw_acct
 
 service ipc-webserver /vendor/bin/ipc-webserver-zygote
     class late_start
