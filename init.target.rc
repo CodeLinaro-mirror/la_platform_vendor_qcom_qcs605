@@ -434,7 +434,8 @@ service qmmf-server /vendor/bin/qmmf-server
 service qmmf-webserver /vendor/bin/qmmf-webserver-zygote
     class late_start
     user media
-    group audio camera system input inet net_bt net_bt_admin net_bw_acct
+    group audio camera system wakelock input inet net_bt net_bt_admin net_bw_acct
+    capabilities BLOCK_SUSPEND
 
 service ipc-webserver /vendor/bin/ipc-webserver-zygote
     class late_start
