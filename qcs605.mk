@@ -17,7 +17,6 @@ TARGET_USES_AOSP := true
 TARGET_USES_AOSP_FOR_AUDIO := false
 TARGET_USES_QCOM_BSP := false
 BOARD_HAVE_QCOM_FM := true
-TARGET_NO_TELEPHONY := true
 
 DEVICE_PACKAGE_OVERLAYS += device/qcom/qcs605/overlay
 
@@ -219,5 +218,8 @@ endif
 PRODUCT_PACKAGES += android.hardware.thermal@1.0-impl \
                     android.hardware.thermal@1.0-service
 
+# Enable Headless display Feature for IOTCC targets
 PRODUCT_PROPERTY_OVERRIDES += \
   device.mode.headless=true
+
+TARGET_USES_IOTCC_HEADLESS := true
