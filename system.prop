@@ -170,3 +170,6 @@ sdm.debug.disable_inline_rotator=1
 
 #qmmf AVSync adjustment
 persist.qmmf.timestamp.adjust=-50000
+
+#Make qmmf pipeline in UBWC format by default
+persist.qmmf.ubwcstream.enable=1
