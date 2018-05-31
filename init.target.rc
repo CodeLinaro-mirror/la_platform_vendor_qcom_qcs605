@@ -82,6 +82,10 @@ on post-fs-data
     mkdir /data/misc/qmmf/ipc_webserver/video 0700 media media
     chmod 0660 /sys/class/leds/red/brightness
     chmod 0660 /sys/class/leds/green/brightness
+    chown root system /sys/class/leds/WIFI_LED\:green\:115/brightness
+    chmod 0664 /sys/class/leds/WIFI_LED\:green\:115/brightness
+    chown root system /sys/class/leds/WIFI_LED\:red\:114/brightness
+    chmod 0664 /sys/class/leds/WIFI_LED\:red\:114/brightness
 
 # For cpusets initialize for Silver Only first and then Silver + Gold
 # Silver Only configuration cannot work with 0-7
