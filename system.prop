@@ -173,3 +173,6 @@ persist.qmmf.timestamp.adjust=-50000
 
 #Make qmmf pipeline in UBWC format by default
 persist.qmmf.ubwcstream.enable=1
+
+#Make qmmf rescalar run on GPU by default
+persist.qmmf.rescaler.type=C2D
