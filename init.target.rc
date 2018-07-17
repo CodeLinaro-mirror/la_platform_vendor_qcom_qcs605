@@ -214,10 +214,20 @@ service adsprpcd_audiopd /vendor/bin/adsprpcd audiopd
    user media
    group media
 
+service cdsprpcd /vendor/bin/cdsprpcd
+   class main
+   user system
+   group system
+
 service adsprpcd_sensorspd /vendor/bin/adsprpcd sensorspd
    class main
    user system
    group system
+
+service qmmf-server /vendor/bin/qmmf-server
+    class core
+    user media
+    group audio camera
 
 #service audiod /vendor/bin/audiod
 #   class late_start
@@ -434,11 +444,6 @@ service hvdcp_opti /system/vendor/bin/hvdcp_opti
     class main
     user root
     group system wakelock
-
-service qmmf-server /vendor/bin/qmmf-server
-    class late_start
-    user media
-    group audio camera
 
 service qmmf-webserver /vendor/bin/qmmf-webserver-zygote
     class late_start
