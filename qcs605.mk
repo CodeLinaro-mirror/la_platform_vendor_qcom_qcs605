@@ -19,7 +19,7 @@ PRODUCT_BRAND := Android
 PRODUCT_MODEL := QCS605 for arm64
 
 #Initial bringup flags
-TARGET_USES_AOSP := true
+TARGET_USES_AOSP := false
 TARGET_USES_AOSP_FOR_AUDIO := false
 TARGET_USES_QCOM_BSP := false
 
@@ -286,7 +286,7 @@ PRODUCT_PROPERTY_OVERRIDES  += \
 KMGK_USE_QTI_SERVICE := true
 
 #Enable KEYMASTER 4.0
-ENABLE_KM_4_0 := false
+ENABLE_KM_4_0 := true
 
 # dm-verity definitions
 ifneq ($(BOARD_AVB_ENABLE), true)
