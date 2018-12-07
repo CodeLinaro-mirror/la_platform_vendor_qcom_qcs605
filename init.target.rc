@@ -227,7 +227,7 @@ service adsprpcd_sensorspd /vendor/bin/adsprpcd sensorspd
 service qmmf-server /vendor/bin/qmmf-server
     class core
     user media
-    group audio camera
+    group audio camera oem_2901
 
 #service audiod /vendor/bin/audiod
 #   class late_start
