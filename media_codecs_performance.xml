@@ -77,16 +77,17 @@ limitations under the License.
     </Encoders>
     <Decoders>
         <MediaCodec name="OMX.qcom.video.decoder.avc" type="video/avc" update="true">
-            <Limit name="measured-frame-rate-320x240" range="610-660" />
+            <Limit name="measured-frame-rate-320x240" range="178-184" />
             <Limit name="measured-frame-rate-720x480" range="350-410" />
             <Limit name="measured-frame-rate-1280x720" range="270-310" />
-            <Limit name="measured-frame-rate-1920x1088" range="160-190" />
+            <Limit name="measured-frame-rate-1920x1088" range="30-38" />
         </MediaCodec>
         <MediaCodec name="OMX.qcom.video.decoder.hevc" type="video/hevc" update="true">
-            <Limit name="measured-frame-rate-352x288" range="675-736" />
-            <Limit name="measured-frame-rate-720x480" range="440-450" />
+            <Limit name="measured-frame-rate-352x288" range="169-178" />
+            <Limit name="measured-frame-rate-640x360" range="169-176" />
+            <Limit name="measured-frame-rate-720x480" range="168-174" />
             <Limit name="measured-frame-rate-1280x720" range="310-330" />
-            <Limit name="measured-frame-rate-1920x1080" range="170-190" />
+            <Limit name="measured-frame-rate-1920x1080" range="52-54" />
             <Limit name="measured-frame-rate-3840x2160" range="45-50" />
         </MediaCodec>
         <MediaCodec name="OMX.qti.video.decoder.h263sw" type="video/3gpp" update="true">
@@ -101,10 +102,10 @@ limitations under the License.
             </Type>
         </MediaCodec>
         <MediaCodec name="OMX.qcom.video.decoder.vp8" type="video/x-vnd.on2.vp8" update="true">
-            <Limit name="measured-frame-rate-320x240" range="337-337" />
+            <Limit name="measured-frame-rate-320x240" range="162-176" />
             <Limit name="measured-frame-rate-640x360" range="337-337" />
             <Limit name="measured-frame-rate-1280x720" range="337-337" />
-            <Limit name="measured-frame-rate-1920x1080" range="248-248" />
+            <Limit name="measured-frame-rate-1920x1080" range="103-105" />
         </MediaCodec>
         <MediaCodec name="OMX.qcom.video.decoder.vp9" type="video/x-vnd.on2.vp9" update="true">
             <Limit name="measured-frame-rate-320x240" range="377-377" />
@@ -136,7 +137,7 @@ limitations under the License.
             </Type>
         </MediaCodec>
         <MediaCodec name="OMX.google.vp8.decoder" type="video/x-vnd.on2.vp8" update="true">
-            <Limit name="measured-frame-rate-320x240" range="1000-1140" />
+            <Limit name="measured-frame-rate-320x240" range="155-156" />
             <Limit name="measured-frame-rate-640x360" range="260-335" />
             <Limit name="measured-frame-rate-1280x720" range="83-102" />
             <Limit name="measured-frame-rate-1920x1080" range="18-40" />
