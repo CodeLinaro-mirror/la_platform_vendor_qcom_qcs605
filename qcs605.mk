@@ -205,3 +205,11 @@ KMGK_USE_QTI_SERVICE := true
 ifneq ($(BOARD_AVB_ENABLE), true)
  PRODUCT_SUPPORTS_VERITY := true
 endif
+
+
+###################################################################################
+# This is the End of target.mk file.
+# Now, Pickup other split product.mk files:
+###################################################################################
+$(call inherit-product-if-exists, vendor/qcom/defs/product-defs/legacy/*.mk)
+###################################################################################

@@ -182,3 +182,11 @@ BOARD_HAL_STATIC_LIBRARIES := libhealthd.msm
 
 #Generate DTBO image
 BOARD_KERNEL_SEPARATED_DTBO := true
+
+
+#################################################################################
+# This is the End of BoardConfig.mk file.
+# Now, Pickup other split Board.mk files:
+#################################################################################
+-include vendor/qcom/defs/board-defs/legacy/*.mk
+#################################################################################
