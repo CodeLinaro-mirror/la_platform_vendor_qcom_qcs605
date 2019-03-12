@@ -18,6 +18,11 @@ TARGET_USES_AOSP_FOR_AUDIO := false
 TARGET_USES_QCOM_BSP := false
 BOARD_HAVE_QCOM_FM := true
 
+# Enable Headless display Feature for IOTCC targets
+TARGET_USES_IOTCC_HEADLESS := true
+PRODUCT_PROPERTY_OVERRIDES += \
+  device.mode.headless=true
+
 DEVICE_PACKAGE_OVERLAYS += device/qcom/qcs605/overlay
 
 #Default vendor image configuration
@@ -150,8 +155,12 @@ PRODUCT_COPY_FILES += device/qcom/qcs605/powerhint.xml:$(TARGET_COPY_OUT_VENDOR)
 PRODUCT_PACKAGES += camera.device@3.2-impl
 PRODUCT_PACKAGES += camera.device@1.0-impl
 PRODUCT_PACKAGES += android.hardware.camera.provider@2.4-impl
-# Enable binderized camera HAL
+
+
+# Disable binderized camera HAL for IOT HEADLESS target
+ifneq ($(TARGET_USES_IOTCC_HEADLESS),true)
 PRODUCT_PACKAGES += android.hardware.camera.provider@2.4-service
+endif
 
 # WLAN host driver
 ifneq ($(WLAN_CHIPSET),)
@@ -218,8 +227,3 @@ endif
 PRODUCT_PACKAGES += android.hardware.thermal@1.0-impl \
                     android.hardware.thermal@1.0-service
 
-# Enable Headless display Feature for IOTCC targets
-PRODUCT_PROPERTY_OVERRIDES += \
-  device.mode.headless=true
-
-TARGET_USES_IOTCC_HEADLESS := true
