@@ -156,12 +156,6 @@ PRODUCT_PACKAGES += camera.device@3.2-impl
 PRODUCT_PACKAGES += camera.device@1.0-impl
 PRODUCT_PACKAGES += android.hardware.camera.provider@2.4-impl
 
-
-# Disable binderized camera HAL for IOT HEADLESS target
-ifneq ($(TARGET_USES_IOTCC_HEADLESS),true)
-PRODUCT_PACKAGES += android.hardware.camera.provider@2.4-service
-endif
-
 # WLAN host driver
 ifneq ($(WLAN_CHIPSET),)
 PRODUCT_PACKAGES += $(WLAN_CHIPSET)_wlan.ko
