@@ -1,3 +1,5 @@
+ALLOW_MISSING_DEPENDENCIES=true
+
 # Enable AVB 2.0
 BOARD_AVB_ENABLE := true
 
@@ -47,7 +49,7 @@ ENABLE_AB ?= true
 
 TARGET_KERNEL_VERSION := 4.9
 
-TARGET_USES_NQ_NFC := true
+TARGET_USES_NQ_NFC := false
 
 # default is nosdcard, S/W button enabled in resource
 PRODUCT_CHARACTERISTICS := nosdcard
@@ -103,7 +105,7 @@ endif #TARGET_ENABLE_QC_AV_ENHANCEMENTS
 PRODUCT_PACKAGES += android.hardware.media.omx@1.0-impl
 
 # Audio configuration file
--include $(TOPDIR)hardware/qcom/audio/configs/sdm710/sdm710.mk
+-include $(TOPDIR)vendor/qcom/opensource/audio-hal/primary-hal/configs/sdm710/sdm710.mk
 
 PRODUCT_PACKAGES += fs_config_files
 
@@ -113,14 +115,32 @@ PRODUCT_PACKAGES += update_engine \
     update_engine_client \
     update_verifier \
     bootctrl.qcs605 \
-    brillo_update_payload \
     android.hardware.boot@1.0-impl \
     android.hardware.boot@1.0-service
+
+PRODUCT_HOST_PACKAGES := \
+	brillo_update_payload
 
 #Boot control HAL test app
 PRODUCT_PACKAGES_DEBUG += bootctl
 endif
 
+PRODUCT_STATIC_BOOT_CONTROL_HAL := \
+  bootctrl.qcs605 \
+  librecovery_updater_msm \
+  libz \
+  libcutils
+
+PRODUCT_PACKAGES += \
+  update_engine_sideload
+
+TARGET_MOUNT_POINTS_SYMLINKS := false
+
+#Healthd packages
+PRODUCT_PACKAGES += \
+    android.hardware.health@2.0-impl \
+    android.hardware.health@2.0-service \
+    libhealthd.msm
 
 # Fingerprint feature
 PRODUCT_COPY_FILES += \
@@ -130,9 +150,7 @@ DEVICE_MANIFEST_FILE := device/qcom/qcs605/manifest.xml
 DEVICE_MATRIX_FILE   := device/qcom/common/compatibility_matrix.xml
 DEVICE_FRAMEWORK_MANIFEST_FILE := device/qcom/qcs605/framework_manifest.xml
 DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE := \
-    device/qcom/common/vendor_framework_compatibility_matrix.xml
-DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += \
-    device/qcom/qcs605/vendor_framework_compatibility_matrix.xml
+    vendor/qcom/opensource/core-utils/vendor_framework_compatibility_matrix.xml
 
 #ANT+ stack
 PRODUCT_PACKAGES += \
@@ -142,10 +160,6 @@ PRODUCT_PACKAGES += \
     libvolumelistener
 
 # Display/Graphics
-PRODUCT_PACKAGES += \
-    android.hardware.configstore@1.0-service \
-    android.hardware.broadcastradio@1.0-impl
-
 PRODUCT_PACKAGES += \
     android.hardware.configstore@1.0-service \
     android.hardware.broadcastradio@1.0-impl
@@ -286,8 +300,6 @@ ifneq ($(BOARD_AVB_ENABLE), true)
     PRODUCT_SUPPORTS_VERITY := true
 endif
 
-TARGET_MOUNT_POINTS_SYMLINKS := false
-
 #Enable DuerOS for voiceUI
 BOARD_VOICEUI_USE_DUEROS := true
 
@@ -303,3 +315,11 @@ PRODUCT_COMPATIBLE_PROPERTY_OVERRIDE:=true
 
 TARGET_USES_MKE2FS := true
 $(call inherit-product, build/make/target/product/product_launched_with_p.mk)
+
+###################################################################################
+# This is the End of target.mk file.
+# Now, Pickup other split product.mk files:
+###################################################################################
+# TODO: Relocate the system product.mk files pickup into qssi lunch, once it is up.
+$(call inherit-product-if-exists, vendor/qcom/defs/product-defs/legacy/*.mk)
+###################################################################################
