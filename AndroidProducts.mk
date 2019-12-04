@@ -3,3 +3,4 @@ PRODUCT_MAKEFILES := \
 
 COMMON_LUNCH_CHOICES := \
         qcs605-userdebug
+
