@@ -107,6 +107,13 @@ PRODUCT_PACKAGES += android.hardware.media.omx@1.0-impl
 # Audio configuration file
 -include $(TOPDIR)vendor/qcom/opensource/audio-hal/primary-hal/configs/sdm710/sdm710.mk
 
+# QAHW WRAPPER
+PRODUCT_PACKAGES += \
+    libqahw.so \
+    libqahwwrapper.so \
+    hal_play_test \
+    hal_rec_test
+
 PRODUCT_PACKAGES += fs_config_files
 
 ifeq ($(ENABLE_AB), true)
