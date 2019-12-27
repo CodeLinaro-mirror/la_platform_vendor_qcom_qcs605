@@ -1,13 +1,45 @@
 ALLOW_MISSING_DEPENDENCIES=true
 
+# Default A/B configuration.
+ENABLE_AB ?= true
+
+# Enable Dynamic-partition for new launch
+BOARD_DYNAMIC_PARTITION_ENABLE ?= false
+
+ifeq ($(strip $(BOARD_DYNAMIC_PARTITION_ENABLE)),true)
+PRODUCT_USE_DYNAMIC_PARTITIONS := true
+# Set shipping api level to 29 for new launch
+PRODUCT_SHIPPING_API_LEVEL := 29
+PRODUCT_PACKAGES += fastbootd
+# Add default implementation of fastboot HAL.
+PRODUCT_PACKAGES += android.hardware.fastboot@1.0-impl-mock
+    ifeq ($(ENABLE_AB), true)
+        PRODUCT_COPY_FILES += $(LOCAL_PATH)/fstab_AB_dynamic_partition_variant.qcom:$(TARGET_COPY_OUT_RAMDISK)/fstab.qcom
+    else
+        PRODUCT_COPY_FILES += $(LOCAL_PATH)/fstab_non_AB_dynamic_partition_variant.qcom:$(TARGET_COPY_OUT_RAMDISK)/fstab.qcom
+    endif
+endif
+
 # Enable AVB 2.0
 BOARD_AVB_ENABLE := true
 
+ifeq ($(strip $(BOARD_DYNAMIC_PARTITION_ENABLE)),true)
+# Enable product partition
+PRODUCT_BUILD_PRODUCT_IMAGE := true
+# enable vbmeta_system
+BOARD_AVB_VBMETA_SYSTEM := system product
+BOARD_AVB_VBMETA_SYSTEM_KEY_PATH := external/avb/test/data/testkey_rsa2048.pem
+BOARD_AVB_VBMETA_SYSTEM_ALGORITHM := SHA256_RSA2048
+BOARD_AVB_VBMETA_SYSTEM_ROLLBACK_INDEX := $(PLATFORM_SECURITY_PATCH_TIMESTAMP)
+BOARD_AVB_VBMETA_SYSTEM_ROLLBACK_INDEX_LOCATION := 2
+$(call inherit-product, build/make/target/product/gsi_keys.mk)
+else
 # Enable chain partition for system, to facilitate system-only OTA in Treble.
 BOARD_AVB_SYSTEM_KEY_PATH := external/avb/test/data/testkey_rsa2048.pem
 BOARD_AVB_SYSTEM_ALGORITHM := SHA256_RSA2048
 BOARD_AVB_SYSTEM_ROLLBACK_INDEX := 0
 BOARD_AVB_SYSTEM_ROLLBACK_INDEX_LOCATION := 2
+endif
 
 # Override heap growth limit due to high display density on device
 PRODUCT_PROPERTY_OVERRIDES += \
@@ -44,9 +76,6 @@ ifeq ($(ENABLE_VENDOR_IMAGE), true)
 
 endif
 
-# Default A/B configuration.
-ENABLE_AB ?= true
-
 TARGET_KERNEL_VERSION := 4.9
 
 TARGET_USES_NQ_NFC := false
@@ -75,6 +104,13 @@ PRODUCT_PACKAGES += android.hardware.media.omx@1.0-impl
 
 # Audio configuration file
 -include $(TOPDIR)vendor/qcom/opensource/audio-hal/primary-hal/configs/sdm710/sdm710.mk
+
+# QAHW WRAPPER
+PRODUCT_PACKAGES += \
+    libqahw.so \
+    libqahwwrapper.so \
+    hal_play_test \
+    hal_rec_test
 
 PRODUCT_PACKAGES += fs_config_files
 
@@ -277,7 +313,9 @@ PRODUCT_PACKAGES += vndk_package
 PRODUCT_COMPATIBLE_PROPERTY_OVERRIDE:=true
 
 TARGET_USES_MKE2FS := true
-$(call inherit-product, build/make/target/product/product_launched_with_p.mk)
+ifneq ($(strip $(BOARD_DYNAMIC_PARTITION_ENABLE)),true)
+    $(call inherit-product, build/make/target/product/product_launched_with_p.mk)
+endif
 
 #----------------------------------------------------------------------
 # wlan specific
