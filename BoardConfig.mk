@@ -276,7 +276,7 @@ endif
 BOARD_VNDK_VERSION:= current
 
 #Disable appended dtb
-TARGET_KERNEL_APPEND_DTB := false
+TARGET_KERNEL_APPEND_DTB := true
 
 ifeq ($(BOARD_KERNEL_SEPARATED_DTBO), true)
 # Set Header version for bootimage
