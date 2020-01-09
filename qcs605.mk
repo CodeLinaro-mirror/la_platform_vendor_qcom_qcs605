@@ -23,6 +23,9 @@ endif
 # Enable AVB 2.0
 BOARD_AVB_ENABLE := true
 
+# privapp-permissions whitelisting
+PRODUCT_PROPERTY_OVERRIDES += ro.control_privapp_permissions=enforce
+
 ifeq ($(strip $(BOARD_DYNAMIC_PARTITION_ENABLE)),true)
 # Enable product partition
 PRODUCT_BUILD_PRODUCT_IMAGE := true
