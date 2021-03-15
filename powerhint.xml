@@ -43,11 +43,12 @@
         <!--L CPU - Set hispeed load 95 -->
         <!--BWMON - Set sample_ms 40 -->
         <!--L CPU core ctl min cpus 6 -->
+        <!--Set GPU Default PWR level 7 -->
         <Config
             Id="0x00001331" Enable="true" Timeout="0" Target="qcs605"
             Resources="0x40C68100, 0xFFFFFFF1, 0x40C68110, 0xFFFFFFF1, 0x40C68120, 0xFFFFFFF1,
             0x40C68130, 0xFFFFFFF1, 0x40C68140, 0xFFFFFFF1, 0x40C68150, 0xFFFFFFF1,
-            0x4143C100, 0x3E6, 0x41440100, 0x5F, 0x41820000, 0x28, 0x41000100, 6"/>
+            0x4143C100, 0x3E6, 0x41440100, 0x5F, 0x41820000, 0x28, 0x41000100, 6, 0x42800000, 7"/>
 
         <!-- camera 60 FPS -->
         <!--L CPU CORE 0 SCHED LOAD BOOST -->
