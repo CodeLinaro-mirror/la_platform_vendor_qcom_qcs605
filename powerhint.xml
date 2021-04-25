@@ -41,12 +41,14 @@
         <!--L CPU CORE 5 SCHED LOAD BOOST -->
         <!--L CPU Hispeed freq of 998Mhz -->
         <!--L CPU - Set hispeed load 95 -->
-        <!--BWMON - Set sample_ms 20 -->
+        <!--BWMON - Set sample_ms 40 -->
+        <!--L CPU core ctl min cpus 6 -->
+        <!--Set GPU Default PWR level 7 -->
         <Config
-            Id="0x00001331" Enable="true" Timeout="0" Target="sdm710"
-            Resources="0x40C68100, 0xFFFFFFFA, 0x40C68110, 0xFFFFFFFA, 0x40C68120, 0xFFFFFFFA,
-            0x40C68130, 0xFFFFFFFA, 0x40C68140, 0xFFFFFFFA, 0x40C68150, 0xFFFFFFFA,
-            0x4143C100, 0x3E6, 0x41440100, 0x5F, 0x41820000, 0x14"/>
+            Id="0x00001331" Enable="true" Timeout="0" Target="qcs605"
+            Resources="0x40C68100, 0xFFFFFFF1, 0x40C68110, 0xFFFFFFF1, 0x40C68120, 0xFFFFFFF1,
+            0x40C68130, 0xFFFFFFF1, 0x40C68140, 0xFFFFFFF1, 0x40C68150, 0xFFFFFFF1,
+            0x4143C100, 0x3E6, 0x41440100, 0x5F, 0x41820000, 0x28, 0x41000100, 6, 0x42800000, 7"/>
 
         <!-- camera 60 FPS -->
         <!--L CPU CORE 0 SCHED LOAD BOOST -->
@@ -55,12 +57,13 @@
         <!--L CPU CORE 3 SCHED LOAD BOOST -->
         <!--L CPU CORE 4 SCHED LOAD BOOST -->
         <!--L CPU CORE 5 SCHED LOAD BOOST -->
-        <!--BWMON - Set sample_ms 20 -->
+        <!--BWMON - Set sample_ms 40 -->
+        <!--L CPU core ctl min cpus 6 -->
         <Config
-            Id="0x00001332" Enable="true" Timeout="0" Target="sdm710"
-            Resources="0x40C68100, 0xFFFFFFFA, 0x40C68110, 0xFFFFFFFA, 0x40C68120, 0xFFFFFFFA,
-            0x40C68130, 0xFFFFFFFA, 0x40C68140, 0xFFFFFFFA, 0x40C68150, 0xFFFFFFFA,
-            0x41820000, 0x14"/>
+            Id="0x00001332" Enable="true" Timeout="0" Target="qcs605"
+            Resources="0x40C68100, 0xFFFFFFF1, 0x40C68110, 0xFFFFFFF1, 0x40C68120, 0xFFFFFFF1,
+            0x40C68130, 0xFFFFFFF1, 0x40C68140, 0xFFFFFFF1, 0x40C68150, 0xFFFFFFF1,
+            0x41820000, 0x28, 0x41000100, 6"/>
 
         <!-- camera HFR -->
         <!--L CPU CORE 0 SCHED LOAD BOOST -->
@@ -71,7 +74,7 @@
         <!--L CPU CORE 5 SCHED LOAD BOOST -->
         <!--BWMON - Set sample_ms 20 -->
         <Config
-            Id="0x00001333" Enable="true" Timeout="0" Target="sdm710"
+            Id="0x00001333" Enable="true" Timeout="0" Target="qcs605"
             Resources="0x40C68100, 0xFFFFFFFA, 0x40C68110, 0xFFFFFFFA, 0x40C68120, 0xFFFFFFFA,
             0x40C68130, 0xFFFFFFFA, 0x40C68140, 0xFFFFFFFA, 0x40C68150, 0xFFFFFFFA,
             0x41820000, 0x14"/>
