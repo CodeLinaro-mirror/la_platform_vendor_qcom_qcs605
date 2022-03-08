@@ -131,6 +131,22 @@ PRODUCT_HOST_PACKAGES := \
 PRODUCT_PACKAGES_DEBUG += bootctl
 endif
 
+# HDMI CEC service
+PRODUCT_PACKAGES += \
+    android.hardware.tv.cec@1.0-impl \
+    android.hardware.tv.cec@1.0-service
+
+# CEC Features
+PRODUCT_COPY_FILES += \
+    frameworks/native/data/etc/android.hardware.hdmi.cec.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.hdmi.cec.xml
+PRODUCT_PROPERTY_OVERRIDES += ro.hdmi.device_type=4
+
+DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += \
+    device/qcom/qcs605/vendor_framework_compatibility_matrix.xml
+
+PRODUCT_PROPERTY_OVERRIDES += \
+        persist.sys.hdmi.keep_awake=false
+
 PRODUCT_STATIC_BOOT_CONTROL_HAL := \
   bootctrl.qcs605 \
   librecovery_updater_msm \
