@@ -118,5 +118,5 @@ include vendor/qcom/opensource/core-utils/build/AndroidBoardCommon.mk
 # wlan specific
 #----------------------------------------------------------------------
 ifeq ($(strip $(BOARD_HAS_QCOM_WLAN)),true)
-include device/qcom/wlan/qcs605/AndroidBoardWlan.mk
+include device/qcom/wlan/sdm710/AndroidBoardWlan.mk
 endif
